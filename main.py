@@ -1,10 +1,15 @@
 #this is from where the main function will run
 
 from combat_class import Combetant, Opponent, Dragon, init_dragon
+from opponents_list import list_of_opponents
 
 def main():
     dragon = init_dragon()
     print("These are your stats:")
     dragon.print_stats()
+    opponent_list = list_of_opponents()
+    #print(opponent_list[0].name, opponent_list[1].name, opponent_list[2].name)
+    print("This is your first opponent:")
+    opponent_list[0].print_stats()
 
 main()
