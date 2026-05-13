@@ -1,6 +1,34 @@
-def battle(opponent, dragon):
+def battle(opponent, dragon, base):
     stored_health = dragon.health
     print(f"{opponent.name} comes for {dragon.name}")
+    for i in range(base.trap_lvl):
+        damage = 10 * (1 - opponent.t_avoindance)
+        print(f"{opponent.name} is hit by a trap for {damage} damage")
+        opponent.health -= damage
+        if opponent.health <= 0:
+            break
+    for i in range(base.surprise_attacks):
+        print(f"{dragon.name} performs a surprise attack!")
+        for i in range(dragon.p_a_amount):
+            damage = dragon.p_attack - opponent.p_defence
+            if damage < 1:
+                damage = 1
+            print(f"{dragon.name} attacks with their claws for {damage} damage!")
+            opponent.health -= damage
+            if opponent.health <= 0:
+                break
+        if opponent.health <= 0:
+            break
+        for i in range(dragon.m_a_amount):
+            damage = dragon.m_attack - opponent.m_defence
+            if damage < 1:
+                damage = 1
+            print(f"{dragon.name} attacks with their fire breath for {damage} damage!")
+            opponent.health -= damage
+            if opponent.health <= 0:
+                break
+        if opponent.health <= 0:
+            break
     while opponent.health > 0 and dragon.health > 0:
         #opponent attacks
         for i in range(opponent.p_a_amount):
@@ -43,8 +71,8 @@ def battle(opponent, dragon):
             if opponent.health <= 0:
                 break
         #health left after round
-        print(f"{opponent.name} has {opponent.health} left")
-        print(f"{dragon.name} has {dragon.health} left")
+        print(f"{opponent.name} has {opponent.health} health left")
+        print(f"{dragon.name} has {dragon.health} health left")
     if dragon.health <= 0:
         print (f"{opponent.name} wins with {opponent.health} health left")
         return 0
