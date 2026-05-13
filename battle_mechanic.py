@@ -1,4 +1,5 @@
 def battle(opponent, dragon):
+    stored_health = dragon.health
     print(f"{opponent.name} comes for {dragon.name}")
     while opponent.health > 0 and dragon.health > 0:
         #opponent attacks
@@ -46,7 +47,8 @@ def battle(opponent, dragon):
         print(f"{dragon.name} has {dragon.health} left")
     if dragon.health <= 0:
         print (f"{opponent.name} wins with {opponent.health} health left")
-        return 1
+        return 0
     elif opponent.health <= 0:
         print (f"{dragon.name} wins with {draon.health} health left")
-        return 0
+        dragon.health = stored_health
+        return 1
