@@ -77,6 +77,6 @@ def battle(opponent, dragon, base):
         print (f"{opponent.name} wins with {opponent.health} health left")
         return 0
     elif opponent.health <= 0:
-        print (f"{dragon.name} wins with {draon.health} health left")
+        print (f"{dragon.name} wins with {dragon.health} health left")
         dragon.health = stored_health
         return 1

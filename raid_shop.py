@@ -6,20 +6,25 @@ def raid(base):
         "3 The magical forests\n"
         "4 Nevermind, I've changed my mind"
     )
-    choice = input("input a number")
-    if choice == "1":
-        base.treasure += 100
-        print(f"You raided 100 treasure, you now have {base.treasure} treasure")
-    elif choice == "2":
-        base.metals += 100
-        print(f"You raided 100 metals, you now have {base.metals} metal")
-    elif choice == "3":
-        base.plants += 100
-        print(f"You raided 100 plants, you now have {base.plants} plants")
-    elif choice == "4":
-        print("Action cancelled")
-    else:
-        print("Invalid input, action cancelled due to indecisiveness")
+    while True:
+        choice = input("input a number")
+        if choice == "1":
+            base.treasure += 100
+            print(f"You raided 100 treasure, you now have {base.treasure} treasure")
+            return 1
+        elif choice == "2":
+            base.metals += 100
+            print(f"You raided 100 metals, you now have {base.metals} metal")
+            return 1
+        elif choice == "3":
+            base.plants += 100
+            print(f"You raided 100 plants, you now have {base.plants} plants")
+            return 1
+        elif choice == "4":
+            print("Action cancelled")
+            return 0
+        else:
+            print("Invalid input, action cancelled due to indecisiveness")
 
 def shop(dragon, base):
     bought = 0
@@ -50,7 +55,6 @@ def shop(dragon, base):
                                 sec_output = regular_shop(dragon, base)
                                 if sec_output == 1:
                                     bought += 1
-
         elif choice == "2":
             output = "A"
             while output == "A" or output == 1:
@@ -120,7 +124,7 @@ def regular_shop(dragon, base):
         dragon.health += 4
         base.treasure -= 50
         base.plants -= 10
-        print("health increased by 2")
+        print("health increased by 4")
         return 1
     elif choice == "6" and base.treasure >= 50 and base.plants >= 10:
         base.trap_lvl += 1
