@@ -2,6 +2,7 @@
 
 from combat_class import Combetant, Opponent, Dragon, init_dragon
 from opponents_list import list_of_opponents
+from battle_mechanic import battle
 
 def main():
     dragon = init_dragon()
@@ -11,5 +12,6 @@ def main():
     #print(opponent_list[0].name, opponent_list[1].name, opponent_list[2].name)
     print("This is your first opponent:")
     opponent_list[0].print_stats()
+    battle_outcome = battle(opponent_list[0], dragon)
 
 main()
