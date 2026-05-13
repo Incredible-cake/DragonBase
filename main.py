@@ -3,7 +3,8 @@
 from combat_class import Combetant, Opponent, Dragon, init_dragon
 from opponents_list import list_of_opponents
 from battle_mechanic import battle
-from base import base, raid, shop
+from base import base
+from raid_shop import raid, shop
 
 def main():
     dragon = init_dragon()
