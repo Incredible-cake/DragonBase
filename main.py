@@ -14,9 +14,11 @@ def main():
     # print("This is your first opponent:")
     # opponent_list[0].print_stats()
     # battle_outcome = battle(opponent_list[0], dragon)
-    print(f"{base.treasure} treasure, {base.metals} metals, {base.plants} plants")
+    base.print_resources
     raid(base)
-    print(f"{base.treasure} treasure, {base.metals} metals, {base.plants} plants")
+    base.print_resources
     shop(dragon, base)
+    dragon.print_stats()
+    base.print_stats()
 
 main()

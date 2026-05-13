@@ -1,12 +1,29 @@
 class Base:
-    def __init__(self, treasure, metals, plants, trap_lvl, victory_points):
+    def __init__(self, treasure, metals, plants, victory_points, trap_lvl, surprise_attacks):
         self.treasure = treasure
         self.metals = metals
         self.plants = plants
-        self.trap_lvl = trap_lvl
         self.victory_points = victory_points
+        self.trap_lvl = trap_lvl
+        self.surprise_attacks = surprise_attacks
+    
+    def print_resources(self):
+        stat_text = (
+            f"treasure is {self.treasure}\n"
+            f"metals is {self.metals}\n"
+            f"plants is {self.plants}\n"
+            f"victory points is {self.victory_points}"
+        )
+        print(stat_text)
 
-base = Base(20, 20, 20, 0, 0)
+    def print_stats(self):
+        stat_text = (
+            f"trap lvl is {self.trap_lvl}\n"
+            f"surprise_attacks is {self.surprise_attacks}"
+        )
+        print(stat_text)
+
+base = Base(20, 20, 20, 0, 0, 0)
 
 def raid(base):
     print(
@@ -62,11 +79,31 @@ def shop(dragon, base):
                                     bought += 1
 
         elif choice == "2":
-        
+            output = "A"
+            while output == "A" or output == 1:
+                output = victory_shop(dragon, base)
         elif choice == "3":
-
+            if bought > 0:
+                return 1
+            else:
+                return 0
         else:
-                
+            print("Action failed, action cancelled due to indecisiveness")
+    print(f"Your resources are: {base.treasure} treasure, {base.metals} metals, {base.plants} plants, {base.victory_points} victory points")
+    choice = None
+    while choice != "Y" and choice != "n":
+        choice = input("Do you want to browse the victory shop? (Y/n)")
+        if choice != "Y" and choice != "n":
+            print("Invalid input, try again")
+    if choice == "Y":
+        output = "A"
+        while output == "A" or output == 1:
+            output = victory_shop(dragon, base)
+    elif choice == "n":
+        if bought > 0:
+            return 1
+        else:
+            return 0
         
 
 def regular_shop(dragon, base):
@@ -126,4 +163,36 @@ def regular_shop(dragon, base):
         return "A"
 
 def victory_shop(dragon, base):
-    
+    print(f"Your resources are: {base.treasure} treasure, {base.metals} metals, {base.plants} plants, {base.victory_points} victory points")
+    print(
+        "What do you want to buy?\n"
+        "1 p_attack_amount up (50 m, 1 v)\n"
+        "2 m_attack_amount up (50 p, 1 v)\n"
+        "3 surprise_attack up (50 t, 1 v)\n"
+        "4 Nevermind, I've changed my mind"
+    )
+    choice = input("input a number")
+    if choice == "1" and base.metals >= 50 and base.victory_points >= 1:
+        dragon.p_a_amount += 1
+        base.metals -= 50
+        base.victory_points -= 1
+        print("p_attack_amount increased by 1")
+        return 1
+    elif choice == "2" and base.plants >= 50 and base.victory_points >= 1:
+        dragon.m_a_amount += 1
+        base.plants -= 50
+        base.victory_points -= 1
+        print("m_attack_amount increased by 1")
+        return 1
+    elif choice == "3" and base.treasure >= 50 and base.victory_points >= 1:
+        base.surprise_attacks += 1
+        base.treasure -= 50
+        base.victory_points -= 1
+        print("surprise_attacks increased by 1")
+        return 1
+    elif choice == "4":
+        print("action cancelled")
+        return 0
+    else:
+        print("Action failed, action cancelled due to indecisiveness")
+        return "A"
