@@ -1,3 +1,5 @@
+from hostility import raid_hostility
+
 def raid(base):
     print(
         "Select a loctaion to raid\n"
@@ -11,14 +13,17 @@ def raid(base):
         if choice == "1":
             base.treasure += 100
             print(f"You raided 100 treasure, you now have {base.treasure} treasure")
+            raid_hostility()
             return 1
         elif choice == "2":
             base.metals += 100
             print(f"You raided 100 metals, you now have {base.metals} metal")
+            raid_hostility()
             return 1
         elif choice == "3":
             base.plants += 100
             print(f"You raided 100 plants, you now have {base.plants} plants")
+            raid_hostility()
             return 1
         elif choice == "4":
             print("Action cancelled")
@@ -121,10 +126,10 @@ def regular_shop(dragon, base):
         print("m_defence increased by 2")
         return 1
     elif choice == "5" and base.treasure >= 50 and base.plants >= 10:
-        dragon.health += 4
+        dragon.health += 8
         base.treasure -= 50
         base.plants -= 10
-        print("health increased by 4")
+        print("health increased by 8")
         return 1
     elif choice == "6" and base.treasure >= 50 and base.plants >= 10:
         base.trap_lvl += 1

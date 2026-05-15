@@ -6,6 +6,7 @@ from battle_mechanic import battle
 from base import base
 from raid_shop import raid, shop
 from prep_timeloop import prep_loop
+from hostility import print_hostility, raid_hostility, victory_hostility, initiate_stats
 
 def main():
     dragon = init_dragon()
@@ -17,11 +18,6 @@ def main():
     opponent_list[0].print_stats()
     prep_loop(dragon, base, opponent_list[0], 8)
     battle_outcome = battle(opponent_list[0], dragon, base)
-    # base.print_resources
-    # raid(base)
-    # base.print_resources
-    # shop(dragon, base)
-    # dragon.print_stats()
-    # base.print_stats()
+    
 
 main()
