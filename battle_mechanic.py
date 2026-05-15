@@ -72,6 +72,8 @@ def battle(opponent, dragon, base):
             opponent.health -= damage
             if opponent.health <= 0:
                 break
+        if opponent.health <= 0:
+            break
         #health left after round
         print(f"{opponent.name} has {opponent.health} health left")
         print(f"{dragon.name} has {dragon.health} health left")
