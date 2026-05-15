@@ -131,7 +131,7 @@ def regular_shop(dragon, base):
         base.plants -= 10
         print("health increased by 8")
         return 1
-    elif choice == "6" and base.treasure >= 50 and base.plants >= 10:
+    elif choice == "6" and base.treasure >= 50 and base.metals >= 10:
         base.trap_lvl += 1
         base.treasure -= 50
         base.metals -= 10

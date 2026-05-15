@@ -14,10 +14,21 @@ def main():
     dragon.print_stats()
     opponent_list = list_of_opponents()
     print(opponent_list[0].name, opponent_list[1].name, opponent_list[2].name)
-    print("This is your first opponent:")
-    opponent_list[0].print_stats()
-    prep_loop(dragon, base, opponent_list[0], 8)
-    battle_outcome = battle(opponent_list[0], dragon, base)
-    
+    while opponent_list != []:
+        print_hostility()
+        print("This is your next opponent:")
+        initiate_stats(opponent_list[0])
+        opponent_list[0].print_stats()
+        prep_loop(dragon, base, opponent_list[0], 8)
+        battle_outcome = battle(opponent_list[0], dragon, base)
+        if battle_outcome == 1:
+            defeated = opponent_list.pop(0)
+            print(f"You have defeated {defeated.name} and have earned a victory point!")
+            for i in opponent_list:
+                print(i.name)
+        if battle_outcome == 0:
+            print("Game over")
+            return
+    print("Congratulations, you have defeated all opponents! You win!")
 
 main()

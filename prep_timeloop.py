@@ -4,7 +4,7 @@ from raid_shop import raid, shop
 def prep_loop(dragon, base, opponent, timecount):
     while timecount > 0:
         output = 0
-        print(f"{timecount} days before {opponent.name} arrives")
+        print(f"{timecount} day(s) before {opponent.name} arrives")
         print(
             "What do you want to do?\n"
             "1 raid for loot\n"

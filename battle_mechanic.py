@@ -1,3 +1,5 @@
+from hostility import victory_hostility
+
 def battle(opponent, dragon, base):
     stored_health = dragon.health
     print(f"{opponent.name} comes for {dragon.name}")
@@ -79,4 +81,6 @@ def battle(opponent, dragon, base):
     elif opponent.health <= 0:
         print (f"{dragon.name} wins with {dragon.health} health left")
         dragon.health = stored_health
+        base.victory_points += 1
+        victory_hostility()
         return 1
