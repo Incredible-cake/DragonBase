@@ -81,6 +81,10 @@ def shop(dragon, base):
         output = "A"
         while output == "A" or output == 1:
             output = victory_shop(dragon, base)
+        if bought > 0:
+            return 1
+        else:
+            return 0
     elif choice == "n":
         if bought > 0:
             return 1
