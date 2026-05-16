@@ -52,6 +52,10 @@ class Dragon(Combetant):
 
 #initialising the dragon
 def init_dragon():
-    d_name = input("What is your dragon name?")
+    d_name = ""
+    while d_name == "":
+        d_name = input("What is your dragon name?")
+        if d_name == "":
+            print("Answer me")
     return Dragon(d_name, 20, 8, 8, 1, 1, 5, 5)
      

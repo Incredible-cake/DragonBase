@@ -146,6 +146,7 @@ def regular_shop(dragon, base):
         return 0
     else:
         print("Action failed, action cancelled due to indecisiveness")
+        input("Input anything to continue again")
         return "A"
 
 def victory_shop(dragon, base):
